@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Sadbhav Adhikari</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Sadbhav Adhikari home">
+        <svg viewBox="0 0 36 32" width="36" height="32" fill="none" aria-hidden="true">
+          <path d="M17 6H9L4 12l4 4h6l4 4-5 6H4M18 26 25 6l8 20M21 19h9"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <nav aria-label="Main navigation">
+      <a href="index.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="contact-page">
+      <h1>Contact</h1>
+      <p>For project discussions or collaboration, email me at either address.</p>
+      <div class="email-list">
+        <a href="mailto:sadbhav.079bct053@acem.edu.np"><span>College email</span><strong>sadbhav.079bct053@acem.edu.np</strong></a>
+        <a href="mailto:sadbhavadhikari17@gmail.com"><span>Personal email</span><strong>sadbhavadhikari17@gmail.com</strong></a>
+      </div>
+      <form id="message-form">
+        <fieldset>
+          <legend>Compose a message</legend>
+          <label for="name">Your name</label><input id="name" name="name" required>
+          <label for="email">Your email</label><input id="email" name="email" type="email" required>
+          <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+          <button type="submit">Open email app</button>
+          <p class="hint">Your email app will open with the message filled in.</p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+  <footer><span>Sadbhav Adhikari</span><span>BCT B · ACE079BCT053</span></footer>
+  <script>
+    document.getElementById('message-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const subject = 'Portfolio message from ' + data.get('name');
+      const body = data.get('message') + '\n\nFrom: ' + data.get('name') + ' (' + data.get('email') + ')';
+      window.location.href = 'mailto:sadbhav.079bct053@acem.edu.np?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
